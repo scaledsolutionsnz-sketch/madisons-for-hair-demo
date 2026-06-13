@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Feedback | Madisons For Hair, Christchurch</title>
+<meta name="description" content="Share your feedback with Madisons For Hair, Christchurch.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a211c'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' fill='%23b07d62' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="private-wrap">
+  <div class="private-card">
+    <div id="formState">
+      <span class="eyebrow">We'd like to make it right</span>
+      <h1>Tell us what happened</h1>
+      <p>Thanks for being honest — your feedback comes straight to the salon and helps us do better next time. This stays private.</p>
+      <form id="pform" action="https://formsubmit.co/info@divinehairbeauty.co.nz" method="POST">
+        <input type="hidden" name="_subject" value="Private feedback — Madisons For Hair">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="">
+        <div class="form-row">
+          <div class="field"><label for="name">Name</label><input id="name" type="text" name="Name" placeholder="Your name" required></div>
+          <div class="field"><label for="email">Email</label><input id="email" type="email" name="Email" placeholder="you@email.com" required></div>
+        </div>
+        <div class="field"><label for="rating">Your rating</label><input id="rating" type="text" name="Rating" readonly></div>
+        <div class="field"><label for="fb">What could we have done better?</label><textarea id="fb" name="Feedback" placeholder="Tell us about your visit — we read every message." required></textarea></div>
+        <button type="submit" class="btn btn-primary">Send feedback</button>
+      </form>
+    </div>
+    <div class="success-state" id="successState">
+      <div class="success-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <h1>Thank you</h1>
+      <p>We've received your feedback and we genuinely appreciate it. Someone from Madisons For Hair will take a look.</p>
+      <a href="index.html" class="btn btn-dark" style="margin-top:14px">Back to home</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// pre-fill rating from URL
+var params=new URLSearchParams(window.location.search);
+var rating=params.get("rating")||"";
+var ratingInput=document.getElementById("rating");
+if(rating){ratingInput.value=rating+" / 5 ★";}else{ratingInput.value="Not specified";}
+// set _next so FormSubmit returns to a success state
+document.querySelector('input[name="_next"]').value=window.location.href.split("?")[0]+"?sent=1";
+
+// show success state after redirect-back or AJAX
+var form=document.getElementById("pform");
+form.addEventListener("submit",function(e){
+  e.preventDefault();
+  var data=new FormData(form);
+  fetch(form.action,{method:"POST",body:data,headers:{"Accept":"application/json"}})
+    .then(function(){showSuccess();})
+    .catch(function(){showSuccess();});
+});
+function showSuccess(){
+  document.getElementById("formState").style.display="none";
+  document.getElementById("successState").classList.add("show");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+if(params.get("sent")==="1"){showSuccess();}
+</script>
+</body>
+</html>
